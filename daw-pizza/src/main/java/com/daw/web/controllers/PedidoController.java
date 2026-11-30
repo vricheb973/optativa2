@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.daw.services.PedidoService;
 import com.daw.services.dtos.PedidoInputDTO;
 import com.daw.services.dtos.PedidoOutputDTO;
+import com.daw.services.dtos.PizzaPedidoOutputDTO;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,7 @@ public class PedidoController {
 
 	private final PedidoService pedidoService;
 
+	//CRUDs de Pedido
 	@GetMapping
 	public ResponseEntity<List<PedidoOutputDTO>> list() {
 		return ResponseEntity.ok(this.pedidoService.findAll());
@@ -50,6 +52,23 @@ public class PedidoController {
 	@DeleteMapping("/{idPedido}")
 	public ResponseEntity<PedidoOutputDTO> delete(@PathVariable long idPedido) {
 		this.pedidoService.deleteById(idPedido);
+		return ResponseEntity.ok().build();
+	}
+	
+	//CRUDs de PizzaPedido
+	@GetMapping("/{idPedido}/pizzas")
+	public ResponseEntity<List<PizzaPedidoOutputDTO>> listPizzas(@PathVariable long idPedido) {
+		return ResponseEntity.ok(this.pedidoService.findPizzas(idPedido));
+	}
+	
+	@GetMapping("/{idPedido}/pizzas/{idPizzaPedido}")
+	public ResponseEntity<PizzaPedidoOutputDTO> findPizza(@PathVariable long idPedido, @PathVariable long idPizzaPedido) {
+		return ResponseEntity.ok(this.pedidoService.findPizzaById(idPedido, idPizzaPedido));
+	}
+	
+	@DeleteMapping("/{idPedido}/pizzas/{idPizzaPedido}")
+	public ResponseEntity<PedidoOutputDTO> delete(@PathVariable long idPedido, @PathVariable long idPizzaPedido) {
+		this.pedidoService.deletePizza(idPedido, idPizzaPedido);
 		return ResponseEntity.ok().build();
 	}
 

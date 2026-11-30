@@ -11,10 +11,14 @@ import com.daw.persistence.entities.ClienteEntity;
 import com.daw.persistence.entities.PedidoEntity;
 import com.daw.persistence.repositories.ClienteRepository;
 import com.daw.persistence.repositories.PedidoRepository;
+import com.daw.persistence.repositories.PizzaPedidoRepository;
 import com.daw.services.dtos.PedidoInputDTO;
 import com.daw.services.dtos.PedidoOutputDTO;
+import com.daw.services.dtos.PizzaPedidoInputDTO;
+import com.daw.services.dtos.PizzaPedidoOutputDTO;
 import com.daw.services.exceptions.ResourceNotFoundException;
 import com.daw.services.mappers.PedidoMapper;
+import com.daw.services.mappers.PizzaPedidoMapper;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,9 +30,12 @@ import lombok.RequiredArgsConstructor;
 public class PedidoService {
 	
 	private final PedidoRepository pedidoRepository;
-	private final PedidoMapper pedidoMapper;
 	private final ClienteRepository clienteRepository;
+	private final PizzaPedidoRepository pizzaPedidoRepository;
+	private final PedidoMapper pedidoMapper;
+	private final PizzaPedidoMapper pizzaPedidoMapper;
 	
+	//CRUDs de Pedido
 	@Transactional(readOnly = true)
 	public List<PedidoOutputDTO> findAll(){
 		return this.pedidoMapper.toDtos(this.pedidoRepository.findAll());
@@ -81,4 +88,45 @@ public class PedidoService {
 
 		this.pedidoRepository.deleteById(idPedido);
 	}
+	
+	//CRUDs de PizzaPedido
+	@Transactional(readOnly = true)
+	public List<PizzaPedidoOutputDTO> findPizzas(Long idPedido){
+		return  this.pizzaPedidoMapper.toDtos(this.pizzaPedidoRepository.findByPedidoId(idPedido));
+	}
+
+	@Transactional(readOnly = true)
+	public PizzaPedidoOutputDTO findPizzaById(Long idPedido, Long idPizzaPedido) {
+		if(!this.pedidoRepository.existsById(idPedido)) {
+			throw new ResourceNotFoundException("Pedido no encontrado con ID: " + idPedido);
+		}
+		if(!this.pizzaPedidoRepository.existsById(idPizzaPedido)) {
+			throw new ResourceNotFoundException("Pizza del pedido no encontrada con ID: " + idPizzaPedido);
+		}
+		
+		return this.pizzaPedidoMapper.toDto(this.pizzaPedidoRepository.findById(idPizzaPedido).get());
+	}
+	
+	public PizzaPedidoOutputDTO addPizza(Long idPedido, PizzaPedidoInputDTO dto) {
+		return null;
+	}
+	
+	public PizzaPedidoOutputDTO modPizza(Long idPedido, Long idPizzaPedido, PizzaPedidoInputDTO dto) {
+		return null;
+	}
+	
+	public void deletePizza(long idPedido, long idPizzaPedido) {
+		if (!this.pedidoRepository.existsById(idPedido)) {
+			throw new ResourceNotFoundException("No se puede eliminar. Pedido no encontrado con ID: " + idPedido);
+		}
+		if(!this.pizzaPedidoRepository.existsById(idPizzaPedido)) {
+			throw new ResourceNotFoundException("Pizza del pedido no encontrada con ID: " + idPizzaPedido);
+		}
+
+		this.pizzaPedidoRepository.deleteById(idPizzaPedido);
+		
+		//Recalcular total
+	}
+	
+	
 }
