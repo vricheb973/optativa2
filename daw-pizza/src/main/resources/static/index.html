@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plantilla CRUD - DAW</title>
+    <title>daw-pizza</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -11,7 +11,9 @@
 
     <nav class="navbar navbar-dark bg-dark">
         <div class="container">
-            <span class="navbar-brand">DAW CRUD</span>
+            <span class="navbar-brand">GESTIÓN DE CLIENTES</span>
+            <a class="nav-link text-white" href="index.html">Clientes</a>
+            <a class="nav-link text-white" href="pizzas.html">Pizzas</a>
         </div>
     </nav>
 
@@ -38,8 +40,10 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Campo 1</th>
-                    <th>Campo 2</th>
+                    <th>Nombre</th>
+                    <th>Dirección</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -53,7 +57,7 @@
             <div class="modal-content">
                 <form id="form-entidad">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalFormTitulo">Formulario</h5>
+                        <h5 class="modal-title" id="modalFormTitulo">Cliente</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                     </div>
                     <div class="modal-body">
@@ -61,40 +65,23 @@
 
                         <!-- Ejemplos de tipos de campos (adaptar IDs a tu entidad) -->
                         <div class="mb-2">
-                            <label for="campoTexto" class="form-label">Texto corto</label>
-                            <input type="text" id="campoTexto" class="form-control form-control-sm">
+                            <label for="cliente-nombre" class="form-label">Nombre</label>
+                            <input type="text" id="cliente-nombre" class="form-control form-control-sm">
                         </div>
-
+                        
                         <div class="mb-2">
-                            <label for="campoTextarea" class="form-label">Texto largo</label>
-                            <textarea id="campoTextarea" class="form-control form-control-sm" rows="2"></textarea>
+                            <label for="cliente-direccion" class="form-label">Dirección</label>
+                            <input type="text" id="cliente-direccion" class="form-control form-control-sm">
                         </div>
-
+                        
                         <div class="mb-2">
-                            <label for="campoEntero" class="form-label">Número entero</label>
-                            <input type="number" step="1" id="campoEntero" class="form-control form-control-sm">
+                            <label for="cliente-email" class="form-label">Email</label>
+                            <input type="email" id="cliente-email" class="form-control form-control-sm">
                         </div>
-
+                        
                         <div class="mb-2">
-                            <label for="campoDecimal" class="form-label">Número decimal</label>
-                            <input type="number" step="0.01" id="campoDecimal" class="form-control form-control-sm">
-                        </div>
-
-                        <div class="form-check mb-2">
-                            <input type="checkbox" id="campoBooleano" class="form-check-input">
-                            <label for="campoBooleano" class="form-check-label">Booleano</label>
-                        </div>
-
-                        <div class="mb-2">
-                            <label for="campoSelect" class="form-label">Desplegable (Relación / Enum)</label>
-                            <select id="campoSelect" class="form-select form-select-sm">
-                                <option value="">Seleccione...</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-2">
-                            <label for="campoFecha" class="form-label">Fecha y hora</label>
-                            <input type="datetime-local" id="campoFecha" class="form-control form-control-sm">
+                            <label for="cliente-telefono" class="form-label">Teléfono</label>
+                            <input type="text" id="cliente-telefono" class="form-control form-control-sm">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -175,6 +162,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/api.js"></script>
     <script src="js/crud.js"></script>
-    <script src="js/entidad.js"></script>
+    <script src="js/clientes.js"></script>
 </body>
 </html>

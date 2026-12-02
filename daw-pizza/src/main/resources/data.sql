@@ -11,13 +11,13 @@ INSERT INTO cliente (id, nombre, direccion, email, telefono) VALUES
 -- ==========================================
 -- 2. PIZZAS (Tabla: pizza)
 -- ==========================================
-INSERT INTO pizza (id, nombre, descripcion, precio, vegetariana, vegana, disponible) VALUES
-(1, 'Margarita', 'Salsa de tomate natural, mozzarella fresca y albahaca.', 9.50, TRUE, FALSE, TRUE),
-(2, 'Pepperoni', 'Salsa de tomate, mozzarella y doble ración de pepperoni picante.', 11.50, FALSE, FALSE, TRUE),
-(3, 'Cuatro Quesos', 'Mozzarella, gorgonzola, parmesano y queso de cabra.', 12.00, TRUE, FALSE, TRUE),
-(4, 'Huerta Vegana', 'Tomate, queso vegano, pimiento rojo, cebolla morada, champiñones y aceitunas.', 12.50, TRUE, TRUE, TRUE),
-(5, 'Barbacoa', 'Salsa barbacoa, mozzarella, carne picada de ternera, bacon y cebolla.', 13.00, FALSE, FALSE, TRUE),
-(6, 'Trufa y Boletus', 'Crema de trufa negra, mozzarella, boletus salteados y rúcula.', 14.50, TRUE, FALSE, FALSE);
+INSERT INTO pizza (id, nombre, descripcion, precio, vegetariana, vegana, bordes, disponible) VALUES
+(1, 'Margarita', 'Salsa de tomate natural, mozzarella fresca y albahaca.', 9.50, TRUE, FALSE, FALSE, TRUE),
+(2, 'Pepperoni', 'Salsa de tomate, mozzarella y doble ración de pepperoni picante.', 11.50, FALSE, FALSE, TRUE, TRUE),
+(3, 'Cuatro Quesos', 'Mozzarella, gorgonzola, parmesano y queso de cabra.', 12.00, TRUE, FALSE, FALSE, TRUE),
+(4, 'Huerta Vegana', 'Tomate, queso vegano, pimiento rojo, cebolla morada, champiñones y aceitunas.', 12.50, TRUE, TRUE, FALSE, TRUE),
+(5, 'Barbacoa', 'Salsa barbacoa, mozzarella, carne picada de ternera, bacon y cebolla.', 13.00, FALSE, FALSE, TRUE, TRUE),
+(6, 'Trufa y Boletus', 'Crema de trufa negra, mozzarella, boletus salteados y rúcula.', 14.50, TRUE, FALSE, FALSE, FALSE);
 
 -- ==========================================
 -- 3. PEDIDOS (Tabla: pedido)
