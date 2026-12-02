@@ -3,6 +3,7 @@ package com.daw.services;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.daw.persistence.entities.PizzaEntity;
@@ -17,15 +18,18 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 @Validated
+@Transactional
 public class PizzaService {
 	
 	private final PizzaRepository pizzaRepository;
 	private final PizzaMapper pizzaMapper;
 	
+	@Transactional(readOnly = true)
 	public List<PizzaDTO> findAll(){
 		return this.pizzaMapper.toDtos(this.pizzaRepository.findAll());
 	}
-	
+
+	@Transactional(readOnly = true)
 	public PizzaDTO findById(long idPizza) {
 		if(!this.pizzaRepository.existsById(idPizza)) {
 			throw new ResourceNotFoundException("Pizza no encontrada con ID: " + idPizza);

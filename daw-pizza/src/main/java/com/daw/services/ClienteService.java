@@ -3,6 +3,7 @@ package com.daw.services;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.daw.persistence.entities.ClienteEntity;
@@ -18,15 +19,18 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 @Validated
+@Transactional
 public class ClienteService {
 	
 	private final ClienteRepository clienteRepository;
 	private final ClienteMapper clienteMapper;
 	
+	@Transactional(readOnly = true)
 	public List<ClienteDTO> findAll(){
 		return this.clienteMapper.toDtos(this.clienteRepository.findAll());
 	}
-	
+
+	@Transactional(readOnly = true)
 	public ClienteDTO findById(long idCliente) {
 		if (!this.clienteRepository.existsById(idCliente)) {
 			throw new ResourceNotFoundException("Cliente no encontrado con ID: " + idCliente);

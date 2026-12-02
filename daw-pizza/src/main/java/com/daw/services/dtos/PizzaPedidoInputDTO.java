@@ -16,6 +16,6 @@ public class PizzaPedidoInputDTO {
 	
     @NotNull(message = "La cantidad es obligatoria")
     @DecimalMin(value = "0.5", inclusive = true, message = "La cantidad mínima debe ser 0.5")
-	private Double cantidad;
+	private Double cantidad;    
 
 }

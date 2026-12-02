@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.daw.services.PedidoService;
 import com.daw.services.dtos.PedidoInputDTO;
 import com.daw.services.dtos.PedidoOutputDTO;
+import com.daw.services.dtos.PizzaPedidoInputDTO;
 import com.daw.services.dtos.PizzaPedidoOutputDTO;
 
 import jakarta.validation.Valid;
@@ -65,6 +66,18 @@ public class PedidoController {
 	public ResponseEntity<PizzaPedidoOutputDTO> findPizza(@PathVariable long idPedido, @PathVariable long idPizzaPedido) {
 		return ResponseEntity.ok(this.pedidoService.findPizzaById(idPedido, idPizzaPedido));
 	}
+
+    @PostMapping("/{idPedido}/pizzas")
+    public ResponseEntity<PizzaPedidoOutputDTO> addPizza(@PathVariable Long idPedido, @Valid @RequestBody PizzaPedidoInputDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.pedidoService.addPizza(idPedido, dto));
+    }
+    
+    @PutMapping("/{idPedido}/pizzas/{idPizzaPedido}")
+    public ResponseEntity<PizzaPedidoOutputDTO> modPizzaPedido(@PathVariable Long idPedido,
+                                                                      @PathVariable Long idPizzaPedido,
+                                                                      @Valid @RequestBody PizzaPedidoInputDTO dto) {
+        return ResponseEntity.ok(pedidoService.modPizza(idPedido, idPizzaPedido, dto));
+    }
 	
 	@DeleteMapping("/{idPedido}/pizzas/{idPizzaPedido}")
 	public ResponseEntity<PedidoOutputDTO> delete(@PathVariable long idPedido, @PathVariable long idPizzaPedido) {

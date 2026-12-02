@@ -36,7 +36,6 @@ public class PizzaPedidoEntity {
     @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
     private Double precio;
     
-    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pedido_id", nullable = false)
     private PedidoEntity pedido;
