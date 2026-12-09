@@ -24,7 +24,7 @@ public class PizzaPedidoMapper {
 		dto.setNombre(entity.getPizza().getNombre());
 		dto.setCantidad(entity.getCantidad());
 		dto.setPrecioUnitario(entity.getPizza().getPrecio());
-		dto.setPrecioTotal(entity.getCantidad() * entity.getPrecio());
+		dto.setPrecioTotal(entity.getPrecio());
 
 		return dto;
 	}
