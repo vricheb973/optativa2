@@ -18,14 +18,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Service
-@RequiredArgsConstructor
 @Validated
 @Transactional
+@RequiredArgsConstructor
 public class DireccionService {
 	
-	private DireccionRepository direccionRepository;
-	private DireccionMapper direccionMapper;
-	private ClienteRepository clienteRepository;
+	private final DireccionRepository direccionRepository;
+	private final DireccionMapper direccionMapper;
+	private final ClienteRepository clienteRepository;
 	
 	@Transactional(readOnly = true)
 	public List<DireccionDTO> findAll(){
